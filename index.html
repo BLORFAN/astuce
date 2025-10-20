@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide des Astuces Informatiques et Google Drive</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4285f4;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --warning: #fbbc05;
+            --light: #f8f9fa;
+            --dark: #202124;
+            --gray: #5f6368;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        .protection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .protection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 10000;
+            display: none;
+            text-align: center;
+            max-width: 300px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .author-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+        
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-header i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .shortcut {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .keys {
+            background: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+            color: var(--dark);
+            border: 1px solid #ddd;
+        }
+        
+        .example {
+            background-color: #f1f8ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .tip {
+            background-color: #e8f5e9;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .warning {
+            background-color: #fef7e0;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .illustration {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .illustration-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-right: 1.5rem;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .illustration-content {
+            flex: 1;
+        }
+        
+        .illustration-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .steps {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .steps li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .exercise-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .exercise {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .exercise:last-child {
+            border-bottom: none;
+        }
+        
+        .exercise-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .question {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .correction {
+            background-color: #e8f5e9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--secondary);
+            display: none;
+        }
+        
+        .show-correction {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .show-correction:hover {
+            background-color: #3367d6;
+        }
+        
+        .image-placeholder {
+            background: linear-gradient(135deg, #6a89cc, #4a69bd);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+        
+        .image-placeholder.drive {
+            background: linear-gradient(135deg, var(--secondary), #2e7d32);
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-right: 15px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .copyright {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .contact {
+            margin-top: 1rem;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .author-badge {
+                position: static;
+                margin-bottom: 1rem;
+                display: inline-block;
+            }
+            
+            .illustration {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .illustration-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Protection overlay -->
+    <div class="protection-overlay" id="protectionOverlay"></div>
+    <div class="protection-message" id="protectionMessage">
+        <i class="fas fa-lock" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+        <p>La copie du contenu n'est pas autorisée</p>
+        <button onclick="closeProtectionMessage()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer;">Fermer</button>
+    </div>
+    
+    <header>
+        <div class="author-badge">Préparé par Dr.A.BLORFAN</div>
+        <h1>Guide des Astuces Informatiques</h1>
+        <p class="subtitle">Découvrez des astuces pratiques pour votre ordinateur et Google Drive avec des illustrations détaillées</p>
+    </header>
+    
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-desktop"></i> Astuces pour l'ordinateur</h2>
+        
+        <div class="card-container">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Raccourcis clavier essentiels</h3>
+                </div>
+                <div class="card-body">
+                    <p>Les raccourcis clavier permettent de gagner du temps et d'être plus productif au quotidien.</p>
+                    
+                    <div class="shortcut">
+                        <span>Copier</span>
+                        <span class="keys">Ctrl + C</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-mouse-pointer"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Comment copier du texte</div>
+                            <ol class="steps">
+                                <li>Sélectionnez le texte avec votre souris</li>
+                                <li>Maintenez la touche <span class="highlight">Ctrl</span> enfoncée</li>
+                                <li>Appuyez sur la touche <span class="highlight">C</span></li>
+                                <li>Relâchez les deux touches</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="shortcut">
+                        <span>Coller</span>
+                        <span class="keys">Ctrl + V</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-clipboard"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Comment coller du texte</div>
+                            <ol class="steps">
+                                <li>Placez votre curseur à l'endroit où vous voulez coller</li>
+                                <li>Maintenez la touche <span class="highlight">Ctrl</span> enfoncée</li>
+                                <li>Appuyez sur la touche <span class="highlight">V</span></li>
+                                <li>Le texte copié apparaît à l'emplacement du curseur</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="shortcut">
+                        <span>Annuler</span>
+                        <span class="keys">Ctrl + Z</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Comment annuler une action</div>
+                            <ol class="steps">
+                                <li>Après avoir effectué une action que vous regrettez</li>
+                                <li>Maintenez la touche <span class="highlight">Ctrl</span> enfoncée</li>
+                                <li>Appuyez sur la touche <span class="highlight">Z</span></li>
+                                <li>Répétez pour annuler plusieurs actions successives</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <p><strong>Exemple :</strong> Pour copier un texte, sélectionnez-le puis appuyez sur <span class="highlight">Ctrl + C</span>. Placez votre curseur où vous voulez coller et appuyez sur <span class="highlight">Ctrl + V</span>.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-window-restore"></i>
+                    <h3>Gestion des fenêtres avec Snap</h3>
+                </div>
+                <div class="card-body">
+                    <p>Windows permet d'organiser facilement vos fenêtres sur l'écran pour une productivité maximale.</p>
+                    
+                    <div class="shortcut">
+                        <span>Ancrer à gauche</span>
+                        <span class="keys">Win + ←</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Ancrer une fenêtre à gauche</div>
+                            <ol class="steps">
+                                <li>Assurez-vous que la fenêtre est active</li>
+                                <li>Appuyez sur la touche <span class="highlight">Windows</span></li>
+                                <li>Maintenez-la enfoncée et appuyez sur <span class="highlight">←</span></li>
+                                <li>La fenêtre s'ancrera automatiquement à gauche</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="shortcut">
+                        <span>Ancrer à droite</span>
+                        <span class="keys">Win + →</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Ancrer une fenêtre à droite</div>
+                            <ol class="steps">
+                                <li>Assurez-vous que la fenêtre est active</li>
+                                <li>Appuyez sur la touche <span class="highlight">Windows</span></li>
+                                <li>Maintenez-la enfoncée et appuyez sur <span class="highlight">→</span></li>
+                                <li>La fenêtre s'ancrera automatiquement à droite</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="shortcut">
+                        <span>Maximiser</span>
+                        <span class="keys">Win + ↑</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-expand"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Maximiser une fenêtre</div>
+                            <ol class="steps">
+                                <li>Assurez-vous que la fenêtre est active</li>
+                                <li>Appuyez sur la touche <span class="highlight">Windows</span></li>
+                                <li>Maintenez-la enfoncée et appuyez sur <span class="highlight">↑</span></li>
+                                <li>La fenêtre prendra tout l'écran</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <p><strong>Exemple :</strong> Pour comparer deux documents côte à côte, ouvrez les deux fenêtres puis utilisez <span class="highlight">Win + ←</span> pour la première et <span class="highlight">Win + →</span> pour la seconde.</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <p><strong>Astuce :</strong> Vous pouvez également faire glisser une fenêtre vers le bord de l'écran pour l'ancrer automatiquement.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-search"></i>
+                    <h3>Recherche avancée de fichiers</h3>
+                </div>
+                <div class="card-body">
+                    <p>Utilisez des opérateurs de recherche pour trouver rapidement vos fichiers.</p>
+                    
+                    <div class="shortcut">
+                        <span>Recherche par type</span>
+                        <span class="keys">type:.pdf</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Rechercher des fichiers PDF</div>
+                            <ol class="steps">
+                                <li>Ouvrez l'Explorateur de fichiers</li>
+                                <li>Cliquez dans la barre de recherche</li>
+                                <li>Tapez <span class="highlight">type:.pdf</span></li>
+                                <li>Appuyez sur Entrée pour voir tous les fichiers PDF</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="shortcut">
+                        <span>Recherche par date</span>
+                        <span class="keys">date:>01/01/2023</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Rechercher par date</div>
+                            <ol class="steps">
+                                <li>Ouvrez l'Explorateur de fichiers</li>
+                                <li>Cliquez dans la barre de recherche</li>
+                                <li>Tapez <span class="highlight">date:>01/01/2023</span></li>
+                                <li>Appuyez sur Entrée pour voir les fichiers après cette date</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <p><strong>Exemple :</strong> Pour trouver tous les fichiers PDF modifiés cette année, tapez dans la barre de recherche : <span class="highlight">type:.pdf date:>01/01/2023</span></p>
+                    </div>
+                    
+                    <div class="image-placeholder">
+                        <i class="fas fa-file-search"></i>
+                        <span>Illustration de la recherche de fichiers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title"><i class="fab fa-google-drive"></i> Astuces pour Google Drive</h2>
+        
+        <div class="card-container">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-search"></i>
+                    <h3>Recherche avancée dans Drive</h3>
+                </div>
+                <div class="card-body">
+                    <p>Google Drive propose des filtres de recherche puissants pour trouver rapidement vos documents.</p>
+                    
+                    <div class="shortcut">
+                        <span>Recherche par type</span>
+                        <span class="keys">type:document</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Rechercher des documents Google Docs</div>
+                            <ol class="steps">
+                                <li>Ouvrez Google Drive</li>
+                                <li>Cliquez dans la barre de recherche en haut</li>
+                                <li>Tapez <span class="highlight">type:document</span></li>
+                                <li>Appuyez sur Entrée pour voir tous les documents Google Docs</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="shortcut">
+                        <span>Recherche par propriétaire</span>
+                        <span class="keys">owner:email@exemple.com</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Rechercher par propriétaire</div>
+                            <ol class="steps">
+                                <li>Ouvrez Google Drive</li>
+                                <li>Cliquez dans la barre de recherche en haut</li>
+                                <li>Tapez <span class="highlight">owner:email@exemple.com</span></li>
+                                <li>Remplacez l'email par celui du propriétaire recherché</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <p><strong>Exemple :</strong> Pour trouver tous les documents partagés par Jean avant juin 2023, tapez : <span class="highlight">owner:jean@exemple.com before:2023-06-01</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Raccourcis Google Docs</h3>
+                </div>
+                <div class="card-body">
+                    <p>Google Docs propose de nombreux raccourcis clavier pour améliorer votre productivité.</p>
+                    
+                    <div class="shortcut">
+                        <span>Copier le format</span>
+                        <span class="keys">Ctrl + Alt + C</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Copier le formatage</div>
+                            <ol class="steps">
+                                <li>Sélectionnez le texte avec le format que vous voulez copier</li>
+                                <li>Appuyez sur <span class="highlight">Ctrl + Alt + C</span></li>
+                                <li>Sélectionnez le texte à formater</li>
+                                <li>Appuyez sur <span class="highlight">Ctrl + Alt + V</span> pour coller le format</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="shortcut">
+                        <span>Insérer un lien</span>
+                        <span class="keys">Ctrl + K</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Insérer un lien hypertexte</div>
+                            <ol class="steps">
+                                <li>Sélectionnez le texte que vous voulez transformer en lien</li>
+                                <li>Appuyez sur <span class="highlight">Ctrl + K</span></li>
+                                <li>Une fenêtre s'ouvre pour saisir l'URL</li>
+                                <li>Collez l'URL et appuyez sur Entrée</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <p><strong>Exemple :</strong> Pour appliquer le même formatage à plusieurs parties de texte, utilisez <span class="highlight">Ctrl + Alt + C</span> sur le texte formaté, puis sélectionnez les autres textes et utilisez <span class="highlight">Ctrl + Alt + V</span>.</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <p><strong>Astuce :</strong> Appuyez sur <span class="highlight">Ctrl + /</span> pour voir la liste complète des raccourcis disponibles.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-copy"></i>
+                    <h3>Modèles dans Google Drive</h3>
+                </div>
+                <div class="card-body">
+                    <p>Google Drive propose une galerie de modèles pour créer rapidement des documents professionnels.</p>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-object-group"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Utiliser un modèle</div>
+                            <ol class="steps">
+                                <li>Ouvrez Google Drive</li>
+                                <li>Cliquez sur <span class="highlight">Nouveau</span> en haut à gauche</li>
+                                <li>Choisissez le type de document (Docs, Sheets, Slides)</li>
+                                <li>Sélectionnez <span class="highlight">À partir d'un modèle</span></li>
+                                <li>Parcourez les modèles et cliquez sur celui qui vous intéresse</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <p><strong>Exemple :</strong> Pour créer un CV professionnel rapidement, choisissez le modèle "CV Simple" et remplacez les informations par les vôtres.</p>
+                    </div>
+                    
+                    <div class="image-placeholder drive">
+                        <i class="fas fa-object-group"></i>
+                        <span>Illustration des modèles Google Drive</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-share-alt"></i>
+                    <h3>Partage et collaboration</h3>
+                </div>
+                <div class="card-body">
+                    <p>Google Drive facilite le travail collaboratif avec des fonctionnalités de partage avancées.</p>
+                    
+                    <div class="shortcut">
+                        <span>Partage rapide</span>
+                        <span class="keys">Ctrl + Shift + G</span>
+                    </div>
+                    
+                    <div class="illustration">
+                        <div class="illustration-icon">
+                            <i class="fas fa-share"></i>
+                        </div>
+                        <div class="illustration-content">
+                            <div class="illustration-title">Partager un document</div>
+                            <ol class="steps">
+                                <li>Sélectionnez le fichier dans Google Drive</li>
+                                <li>Cliquez sur l'icône <span class="highlight">Partager</span> ou appuyez sur <span class="highlight">Ctrl + Shift + G</span></li>
+                                <li>Ajoutez les adresses email des personnes</li>
+                                <li>Choisissez les permissions (Lecteur, Commentateur, Éditeur)</li>
+                                <li>Cliquez sur <span class="highlight">Envoyer</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <p><strong>Droits de partage :</strong></p>
+                        <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><span class="highlight">Lecteur</span> : Peut seulement visualiser</li>
+                            <li><span class="highlight">Commentateur</span> : Peut ajouter des commentaires</li>
+                            <li><span class="highlight">Éditeur</span> : Peut modifier le document</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip">
+                        <p><strong>Astuce :</strong> Utilisez <span class="highlight">drive.google.com/drive/shared-with-me</span> pour voir rapidement tous les fichiers partagés avec vous.</p>
+                    </div>
+                    
+                    <div class="warning">
+                        <p><strong>Attention :</strong> Faites attention aux permissions que vous accordez, surtout avec des liens partageables publics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title"><i class="fas fa-lightbulb"></i> Conseils de productivité</h2>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-rocket"></i>
+                <h3>Améliorez votre flux de travail</h3>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Organisation des fichiers</h4>
+                        <p>Créez une structure de dossiers logique et utilisez une convention de nommage cohérente pour tous vos fichiers.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Sauvegarde automatique</h4>
+                        <p>Activez la sauvegarde cloud pour vos documents importants afin de ne jamais perdre votre travail.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Tags et étoiles</h4>
+                        <p>Utilisez les fonctionnalités de marquage (étoiles, couleurs) pour identifier rapidement vos fichiers importants.</p>
+                    </div>
+                </div>
+                
+                <div class="tip" style="margin-top: 1.5rem;">
+                    <p><strong>Conseil final :</strong> Pour maîtriser ces astuces, essayez d'en apprendre une nouvelle chaque jour et de l'utiliser immédiatement dans votre travail.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="exercise-section">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Exercices pratiques</h2>
+            
+            <div class="exercise">
+                <div class="exercise-title">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Exercice 1 : Raccourcis clavier</h3>
+                </div>
+                <div class="question">
+                    <p><strong>Question :</strong> Vous avez un document texte ouvert et vous voulez copier un paragraphe pour le coller à la fin du document. Décrivez les étapes à suivre en utilisant les raccourcis clavier.</p>
+                </div>
+                <button class="show-correction" onclick="toggleCorrection('correction1')">Voir la correction</button>
+                <div id="correction1" class="correction">
+                    <p><strong>Correction :</strong></p>
+                    <ol>
+                        <li>Sélectionnez le paragraphe avec votre souris</li>
+                        <li>Appuyez sur <span class="highlight">Ctrl + C</span> pour copier le texte</li>
+                        <li>Placez votre curseur à la fin du document</li>
+                        <li>Appuyez sur <span class="highlight">Ctrl + V</span> pour coller le texte</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-title">
+                    <i class="fas fa-window-restore"></i>
+                    <h3>Exercice 2 : Gestion des fenêtres</h3>
+                </div>
+                <div class="question">
+                    <p><strong>Question :</strong> Vous avez deux fenêtres ouvertes : un document Word et un tableur Excel. Vous voulez les afficher côte à côte pour comparer les données. Comment procédez-vous avec les raccourcis clavier Windows ?</p>
+                </div>
+                <button class="show-correction" onclick="toggleCorrection('correction2')">Voir la correction</button>
+                <div id="correction2" class="correction">
+                    <p><strong>Correction :</strong></p>
+                    <ol>
+                        <li>Cliquez sur la fenêtre Word pour l'activer</li>
+                        <li>Appuyez sur <span class="highlight">Win + ←</span> pour l'ancrer à gauche</li>
+                        <li>Cliquez sur la fenêtre Excel pour l'activer</li>
+                        <li>Appuyez sur <span class="highlight">Win + →</span> pour l'ancrer à droite</li>
+                        <li>Les deux fenêtres sont maintenant affichées côte à côte</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-title">
+                    <i class="fas fa-search"></i>
+                    <h3>Exercice 3 : Recherche de fichiers</h3>
+                </div>
+                <div class="question">
+                    <p><strong>Question :</strong> Vous cherchez tous les fichiers PDF créés après le 1er janvier 2024 qui font plus de 1 Mo. Quelle commande de recherche utiliseriez-vous dans l'Explorateur Windows ?</p>
+                </div>
+                <button class="show-correction" onclick="toggleCorrection('correction3')">Voir la correction</button>
+                <div id="correction3" class="correction">
+                    <p><strong>Correction :</strong></p>
+                    <p>Dans la barre de recherche de l'Explorateur Windows, tapez :</p>
+                    <p><span class="highlight">type:.pdf date:>01/01/2024 taille:>1MB</span></p>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-title">
+                    <i class="fab fa-google-drive"></i>
+                    <h3>Exercice 4 : Google Drive</h3>
+                </div>
+                <div class="question">
+                    <p><strong>Question :</strong> Vous voulez partager un document Google Docs avec trois collègues. Marie doit pouvoir modifier le document, Jean doit pouvoir commenter, et Pierre doit seulement pouvoir le lire. Décrivez les étapes pour configurer ces permissions.</p>
+                </div>
+                <button class="show-correction" onclick="toggleCorrection('correction4')">Voir la correction</button>
+                <div id="correction4" class="correction">
+                    <p><strong>Correction :</strong></p>
+                    <ol>
+                        <li>Ouvrez le document dans Google Docs</li>
+                        <li>Cliquez sur le bouton <span class="highlight">Partager</span> en haut à droite</li>
+                        <li>Ajoutez l'adresse email de Marie et sélectionnez <span class="highlight">Éditeur</span></li>
+                        <li>Ajoutez l'adresse email de Jean et sélectionnez <span class="highlight">Commentateur</span></li>
+                        <li>Ajoutez l'adresse email de Pierre et sélectionnez <span class="highlight">Lecteur</span></li>
+                        <li>Cliquez sur <span class="highlight">Envoyer</span></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-title">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Exercice 5 : Google Docs</h3>
+                </div>
+                <div class="question">
+                    <p><strong>Question :</strong> Vous avez formaté un titre avec une police spécifique, une taille et une couleur. Vous voulez appliquer le même formatage à plusieurs autres titres dans votre document. Comment procédez-vous efficacement ?</p>
+                </div>
+                <button class="show-correction" onclick="toggleCorrection('correction5')">Voir la correction</button>
+                <div id="correction5" class="correction">
+                    <p><strong>Correction :</strong></p>
+                    <ol>
+                        <li>Sélectionnez le titre déjà formaté</li>
+                        <li>Appuyez sur <span class="highlight">Ctrl + Alt + C</span> pour copier le format</li>
+                        <li>Sélectionnez le premier titre à formater</li>
+                        <li>Appuyez sur <span class="highlight">Ctrl + Alt + V</span> pour coller le format</li>
+                        <li>Répétez les étapes 3 et 4 pour chaque titre à formater</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p class="copyright">© Copyright Dr.A.BLORFAN 2025/2026 - Tous droits réservés</p>
+            <p>Ce document est la propriété intellectuelle du Dr.A.BLORFAN et ne peut être reproduit sans autorisation.</p>
+            <p class="contact">
+                <i class="fas fa-envelope"></i> Contact : ablorfan2015@gmail.com
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Protection contre la copie
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            showProtectionMessage();
+        });
+        
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            showProtectionMessage();
+        });
+        
+        document.addEventListener('paste', function(e) {
+            e.preventDefault();
+            showProtectionMessage();
+        });
+        
+        // Protection contre le clic droit
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showProtectionMessage();
+        });
+        
+        // Protection contre les raccourcis clavier
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+C, Ctrl+X, Ctrl+V
+            if ((e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X' || e.key === 'v' || e.key === 'V')) ||
+                // Ctrl+A (sélectionner tout)
+                (e.ctrlKey && (e.key === 'a' || e.key === 'A')) ||
+                // F12 (outils de développement)
+                (e.key === 'F12') ||
+                // Ctrl+U (afficher la source)
+                (e.ctrlKey && e.key === 'u') ||
+                // Ctrl+Shift+I (outils de développement)
+                (e.ctrlKey && e.shiftKey && e.key === 'I')) {
+                e.preventDefault();
+                showProtectionMessage();
+            }
+        });
+        
+        // Protection contre la sélection de texte
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+        
+        // Protection contre le glisser-déposer
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+        
+        // Fonction pour afficher le message de protection
+        function showProtectionMessage() {
+            document.getElementById('protectionOverlay').style.display = 'block';
+            document.getElementById('protectionMessage').style.display = 'block';
+        }
+        
+        // Fonction pour fermer le message de protection
+        function closeProtectionMessage() {
+            document.getElementById('protectionOverlay').style.display = 'none';
+            document.getElementById('protectionMessage').style.display = 'none';
+        }
+        
+        // Fonction pour afficher/masquer les corrections des exercices
+        function toggleCorrection(id) {
+            var correction = document.getElementById(id);
+            if (correction.style.display === "block") {
+                correction.style.display = "none";
+            } else {
+                correction.style.display = "block";
+            }
+        }
+        
+        // Désactiver la touche Impr écran
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'PrintScreen') {
+                e.preventDefault();
+                showProtectionMessage();
+            }
+        });
+    </script>
+</body>
+</html>
